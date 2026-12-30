@@ -1,0 +1,647 @@
+/* ==========================================================================
+   Adapted from Jon Barron's academic website template (https://jonbarron.info/)
+   Palette:
+     --bg            #ffffff  Primary page surface.
+     --bg-code       #f7f7f5  Subtle neutral surface for BibTeX / CV panels.
+     --border        #e4e4e0  Hairline structural borders.
+     --text          #000000  Primary body ink.
+     --text-muted    #555555  Secondary metadata and footer ink.
+     --accent        #1772d0  Clickable links & active navigation.
+     --accent-hover  #f09228  Hover/focus state for links & interactive chrome.
+     --highlight-bg  #ffffd0  Highlighted publication rows.
+   ========================================================================== */
+
+:root {
+  --bg: #ffffff;
+  --bg-code: #f7f7f5;
+  --border: #e4e4e0;
+  --text: #000000;
+  --text-muted: #555555;
+  --accent: #1772d0;
+  --accent-hover: #f09228;
+  --highlight-bg: #ffffd0;
+  --font-sans: 'Lato', Helvetica, Arial, sans-serif;
+  --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:focus,
+a:hover {
+  color: var(--accent-hover);
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+h2 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+/* Main container — matches jonbarron.info 816px rhythm */
+.page {
+  width: 100%;
+  max-width: 816px;
+  margin: 0 auto;
+  padding: 8px 8px 28px;
+}
+
+/* Header / Bio */
+.bio {
+  display: flex;
+  align-items: center;
+}
+
+.bio-text {
+  width: 63%;
+  padding: 2.5%;
+}
+
+.bio-text p {
+  margin: 0 0 12px;
+}
+
+.bio-photo {
+  width: 37%;
+  padding: 2.5%;
+}
+
+.bio-photo img {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid rgba(23, 114, 208, 0.14);
+  box-shadow: 0 6px 22px rgba(20, 40, 70, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bio-photo img:hover {
+  transform: scale(1.015);
+  box-shadow: 0 10px 26px rgba(20, 40, 70, 0.12);
+}
+
+.name {
+  padding-top: 12px;
+  padding-bottom: 10px;
+  margin: 0;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.15;
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.bio-links {
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: 14px;
+  margin-bottom: 0;
+}
+
+/* Section Headers */
+.section-header {
+  padding: 16px 16px 6px;
+}
+
+.section-header p {
+  margin: 8px 0 0;
+}
+
+.metrics-note {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.highlight {
+  background-color: var(--highlight-bg);
+}
+
+/* Research Papers List */
+.papers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.paper,
+.misc-row {
+  display: grid;
+  grid-template-columns: 192px minmax(0, 1fr);
+  align-items: center;
+  border-radius: 4px;
+  transition: background-color 0.18s ease;
+}
+
+.paper.highlighted {
+  background-color: var(--highlight-bg);
+}
+
+.paper-media,
+.misc-badge {
+  padding: 16px;
+}
+
+.misc-badge {
+  text-align: center;
+}
+
+.one {
+  width: 160px;
+  height: 160px;
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.paper:hover .one {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
+  transform: translateY(-1px);
+}
+
+.one img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.paper-info,
+.misc-links {
+  padding: 12px 16px 12px 8px;
+}
+
+.papertitle {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  display: inline-block;
+  margin-bottom: 3px;
+}
+
+.paper-authors {
+  text-wrap: balance;
+  line-height: 1.4;
+  color: #222222;
+}
+
+.paper-authors strong {
+  color: #000000;
+  font-weight: 700;
+}
+
+.paper-venue {
+  margin-top: 2px;
+  color: #222222;
+}
+
+.paper-links {
+  color: var(--text-muted);
+  margin-top: 3px;
+  font-size: 13px;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.link-btn:hover,
+.link-btn:focus {
+  color: var(--accent-hover);
+}
+
+.paper-desc {
+  margin: 10px 0 0;
+  color: #1f1f1f;
+  line-height: 1.45;
+}
+
+/* Inline BibTeX Drawer */
+.bibtex-panel {
+  margin-top: 10px;
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.bibtex-panel[hidden] {
+  display: none;
+}
+
+.bibtex-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-muted);
+  background: #efefec;
+}
+
+.bibtex-copy {
+  background: #ffffff;
+  border: 1px solid #d4d4ce;
+  border-radius: 3px;
+  padding: 2px 8px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.bibtex-copy:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.bibtex-panel pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #222222;
+  white-space: pre;
+}
+
+/* Miscellanea Colored Boxes — signature Jon Barron section */
+.misc {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.colored-box {
+  color: var(--text);
+  padding: 18px 14px;
+  width: 160px;
+  display: inline-block;
+  border-radius: 10px;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.06);
+}
+
+.colored-box h2 {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.misc-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 1.45;
+}
+
+.misc-meta {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.misc-links a.inline-link {
+  white-space: nowrap;
+}
+
+/* Footer */
+.site-footer {
+  text-align: right;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 28px;
+  padding: 12px 16px 0;
+  border-top: 1px solid var(--border);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   CV Page Styling (cv.html)
+   ========================================================================== */
+.cv-page {
+  max-width: 816px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+.cv-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.cv-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.cv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-code);
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.cv-btn:hover {
+  border-color: var(--accent-hover);
+  color: var(--accent-hover);
+  background: #ffffff;
+}
+
+.cv-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.cv-header h1 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  font-weight: 700;
+  color: #0e3a6d;
+  letter-spacing: -0.01em;
+}
+
+.cv-subtitle {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #333333;
+}
+
+.cv-contact {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.cv-section {
+  margin-bottom: 22px;
+}
+
+.cv-section h2 {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0e3a6d;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid #c9d8eb;
+  margin-bottom: 10px;
+}
+
+.cv-section p {
+  margin: 0 0 8px;
+}
+
+.cv-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.cv-list li {
+  margin-bottom: 5px;
+  line-height: 1.45;
+}
+
+.cv-entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cv-entry-sub {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-style: italic;
+  color: #333333;
+  margin-bottom: 6px;
+}
+
+.cv-date {
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.cv-pubs {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.cv-pubs li {
+  margin-bottom: 8px;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   Responsive Mobile Breakpoint
+   ========================================================================== */
+@media (max-width: 640px) {
+  .page {
+    padding: 0 0 24px;
+  }
+
+  .bio {
+    flex-direction: column-reverse;
+  }
+
+  .bio-text {
+    width: 100%;
+    padding: 8px 16px 12px;
+  }
+
+  .bio-photo {
+    width: 100%;
+    padding: 20px 16px 0;
+    text-align: center;
+  }
+
+  .bio-photo img {
+    width: 152px;
+  }
+
+  .name {
+    padding-top: 8px;
+    font-size: 28px;
+  }
+
+  .section-header {
+    padding: 16px 16px 4px;
+  }
+
+  .paper,
+  .misc-row {
+    grid-template-columns: 124px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .paper-media,
+  .misc-badge {
+    padding: 12px 8px 12px 12px;
+  }
+
+  .paper-info,
+  .misc-links {
+    padding: 10px 12px 10px 6px;
+  }
+
+  .one {
+    width: 104px;
+    height: 104px;
+  }
+
+  .colored-box {
+    padding: 12px 8px;
+    width: 104px;
+  }
+
+  .colored-box h2 {
+    font-size: 15px;
+  }
+
+  .site-footer {
+    padding: 12px 16px 0;
+    text-align: center;
+  }
+
+  .cv-page {
+    padding: 18px 16px 36px;
+  }
+}
+
+/* Print Stylesheet for clean PDF generation */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 15mm;
+  }
+
+  body {
+    font-size: 10pt;
+    line-height: 1.38;
+  }
+
+  .cv-topbar {
+    display: none;
+  }
+
+  .cv-page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .cv-header {
+    margin-bottom: 14px;
+  }
+
+  .cv-header h1 {
+    font-size: 20pt;
+  }
+
+  .cv-section {
+    margin-bottom: 12px;
+    break-inside: auto;
+  }
+
+  .cv-entry-head {
+    flex-wrap: nowrap;
+  }
+
+  .cv-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .cv-section h2 {
+    font-size: 10.5pt;
+    margin-bottom: 6px;
+    break-after: avoid;
+  }
+
+  .cv-list li,
+  .cv-pubs li {
+    margin-bottom: 3px;
+    break-inside: avoid;
+  }
+
+  a {
+    color: #0e3a6d;
+    text-decoration: none;
+  }
+}
